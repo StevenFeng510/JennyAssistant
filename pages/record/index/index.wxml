@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="card form-card">
+    <!-- 选择学生 (非快捷模式) -->
+    <view wx:if="{{mode !== 'quick'}}" class="form-item">
+      <view class="form-label">选择学生</view>
+      <picker range="{{studentOptions}}" value="{{selectedStudentIndex}}" bindchange="onStudentChange">
+        <view class="picker-value">
+          <text>{{studentOptions[selectedStudentIndex] || '请选择'}}</text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 快捷模式显示当前学生 -->
+    <view wx:else class="form-item">
+      <view class="form-label">当前学生</view>
+      <view class="student-display">
+        <view class="student-dot" style="background: {{ct.color}};"></view>
+        <text class="student-display-name">{{targetStudent.name}}</text>
+      </view>
+    </view>
+
+    <!-- 日期 -->
+    <view class="form-item">
+      <view class="form-label">上课日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="picker-value">
+          <text>{{date}}</text>
+          <text class="picker-arrow">▸</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 时长 -->
+    <view class="form-item">
+      <view class="form-label">时长 (分钟)</view>
+      <input class="form-input" type="number" value="{{duration}}" bindinput="onDurationChange" />
+    </view>
+
+    <!-- 课次 -->
+    <view class="form-item">
+      <view class="form-label">课次</view>
+      <view class="lesson-input">
+        <text>第</text>
+        <input class="lesson-number" type="number" value="{{lessonNumber}}" bindinput="onLessonChange" />
+        <text>课</text>
+      </view>
+    </view>
+
+    <!-- 学习内容 -->
+    <view class="form-item">
+      <view class="form-label">学习内容 (选填)</view>
+      <textarea class="form-textarea" placeholder="记录今天的学习内容" value="{{content}}" bindinput="onContentInput"
+                maxlength="500" auto-height />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <button class="save-btn" style="background: {{ct.color}};" bindtap="onSave">保存记录</button>
+</view>

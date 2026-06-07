@@ -1,0 +1,335 @@
+.container {
+  padding: 30rpx;
+  padding-bottom: 80rpx;
+}
+
+/* 头部卡片 */
+.header-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.header-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.header-avatar-text {
+  color: #fff;
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.header-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.course-tag {
+  font-size: 26rpx;
+  font-weight: 600;
+  padding: 10rpx 30rpx;
+  border-radius: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 环形进度 */
+.ring-container {
+  margin-top: 20rpx;
+}
+
+.ring {
+  width: 220rpx;
+  height: 220rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-inner {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-percent {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.ring-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 统计行 */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.stat-card {
+  width: 31%;
+  text-align: center;
+  padding: 30rpx 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 记录上课按钮 */
+.record-btn {
+  margin-top: 30rpx;
+  background: #4A90D9;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 28rpx;
+  border: none;
+}
+
+.record-btn::after {
+  border: none;
+}
+
+/* 时间线 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin: 40rpx 0 24rpx;
+  color: #333;
+}
+
+.timeline {
+  padding-left: 8rpx;
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 36rpx;
+}
+
+.timeline-dot {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  margin-top: 12rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 10rpx;
+  top: 38rpx;
+  width: 2rpx;
+  bottom: 0;
+  background: #e8e8e8;
+}
+
+.timeline-content {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.timeline-date {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.timeline-badge {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 16rpx;
+}
+
+.timeline-meta {
+  font-size: 26rpx;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.timeline-content-text {
+  color: #666;
+}
+
+.timeline-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 12rpx;
+}
+
+.timeline-edit {
+  font-size: 24rpx;
+  color: #4A90D9;
+}
+
+.timeline-delete {
+  font-size: 24rpx;
+  color: #ff3b30;
+}
+
+/* 编辑信息链接 */
+.edit-link {
+  font-size: 24rpx;
+  color: #4A90D9;
+  margin-bottom: 16rpx;
+  padding: 6rpx 16rpx;
+}
+
+/* 删除学生 */
+.delete-student {
+  text-align: center;
+  padding: 40rpx;
+  margin-top: 40rpx;
+  font-size: 28rpx;
+  color: #ff3b30;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 85%;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+.modal-input {
+  font-size: 30rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  width: 100%;
+}
+
+.modal-textarea {
+  font-size: 28rpx;
+  min-height: 120rpx;
+  padding: 16rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.picker-value {
+  font-size: 30rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.stepper-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #666;
+}
+
+.stepper-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  min-width: 120rpx;
+  text-align: center;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 36rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background: #4A90D9;
+  color: #fff;
+}

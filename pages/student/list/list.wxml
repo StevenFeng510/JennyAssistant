@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索学生" placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchText}}" />
+  </view>
+
+  <!-- 课程筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-bar">
+      <view class="filter-chip {{selectedCourse === '' ? 'active' : ''}}" bindtap="onCourseTap" data-key="">
+        <text>全部</text>
+      </view>
+      <view wx:for="{{courseTypes}}" wx:key="key"
+            class="filter-chip {{selectedCourse === item.key ? 'active' : ''}}"
+            style="{{selectedCourse === item.key ? 'background:' + item.color : ''}}"
+            bindtap="onCourseTap" data-key="{{item.key}}">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredStudents.length === 0 && students.length === 0}}" class="empty-state">
+    <view class="empty-state-icon">👤</view>
+    <view class="empty-state-text">还没有学生</view>
+    <view class="empty-state-hint">点击下方按钮添加第一位学生</view>
+  </view>
+
+  <!-- 学生列表 -->
+  <view class="student-list">
+    <view class="student-card card" wx:for="{{filteredStudents}}" wx:key="id"
+          bindtap="onTapStudent" data-id="{{item.id}}">
+      <view class="student-avatar" style="background: {{item.ct.color}};">
+        <text class="student-avatar-text">{{item.name[0]}}</text>
+      </view>
+      <view class="student-info">
+        <view class="student-name">{{item.name}}</view>
+        <view class="student-meta">剩余 {{item.remaining}} / {{item.totalLessons}} 节</view>
+        <view class="progress-bar">
+          <view class="progress-bar-inner" style="width: {{item.progress * 100}}%; background: {{item.ct.color}};"></view>
+        </view>
+      </view>
+      <view class="student-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="fab-btn" bindtap="onAddStudent">
+    <text class="fab-text">+</text>
+  </view>
+</view>

@@ -1,0 +1,123 @@
+.container {
+  padding: 30rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+/* 课程统计网格 */
+.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.course-card {
+  width: 48%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  border: 1rpx solid rgba(0, 0, 0, 0.04);
+}
+
+.course-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.course-icon-text {
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.course-icon-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.course-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.course-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 最近上课记录 */
+.record-list {
+  margin-top: 10rpx;
+}
+
+.record-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+}
+
+.record-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.record-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-avatar-text {
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.record-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.record-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.record-meta {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-date {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+/* 空状态 */
+.empty-state-hint {
+  font-size: 24rpx;
+  color: #ccc;
+  margin-top: 10rpx;
+}
