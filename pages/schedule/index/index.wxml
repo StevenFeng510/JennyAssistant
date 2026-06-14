@@ -1,0 +1,116 @@
+<view class="container">
+  <view wx:if="{{students.length === 0}}" class="empty-panel">
+    <view class="empty-icon">
+      <app-icon name="calendar" tone="gray" size="64" />
+    </view>
+    <view class="empty-title">No students yet</view>
+    <view class="empty-copy">Add students first, then schedule class times here.</view>
+    <button class="primary-btn" bindtap="onAddStudent">Add Student</button>
+  </view>
+
+  <block wx:else>
+    <view class="calendar-card">
+      <view class="calendar-header">
+        <view class="month-btn" bindtap="onPrevMonth">‹</view>
+        <view class="month-center">
+          <view class="month-title">{{monthText}}</view>
+          <view class="range-title">{{dateRangeText}}</view>
+        </view>
+        <view class="month-btn" bindtap="onNextMonth">›</view>
+      </view>
+
+      <view class="week-row">
+        <view class="week-day" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="calendar-grid">
+        <view wx:for="{{calendarDays}}" wx:key="date"
+              class="day-cell {{item.isCurrentMonth ? '' : 'muted'}} {{item.isInRange ? 'in-range' : ''}} {{item.isRangeStart ? 'range-start' : ''}} {{item.isRangeEnd ? 'range-end' : ''}} {{item.isActive ? 'active-date' : ''}} {{item.isToday ? 'today' : ''}}"
+              bindtap="onDayTap" data-date="{{item.date}}">
+          <view class="day-number">{{item.day}}</view>
+          <view wx:if="{{item.count > 0}}" class="marker-row">
+            <view wx:for="{{item.marks}}" wx:key="key" class="mark-dot" style="background: {{item.color}};"></view>
+            <text wx:if="{{item.count > 3}}" class="mark-more">+{{item.count - 3}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="range-footer">
+        <view class="range-count">{{selectedRangeCount}} Days</view>
+        <view class="range-reset" bindtap="onClearRange">Reset Dates</view>
+      </view>
+    </view>
+
+    <view class="schedule-form">
+      <view class="form-header">
+        <view>
+          <view class="form-title">New Schedule</view>
+          <view class="form-subtitle">{{dateRangeText}}</view>
+        </view>
+        <view class="form-badge" style="background: {{ct.color}};">{{ct.name}}</view>
+      </view>
+
+      <view class="form-row">
+        <view class="form-label">Student</view>
+        <picker range="{{studentOptions}}" value="{{selectedStudentIndex}}" bindchange="onStudentChange">
+          <view class="picker-value">
+            <view class="student-inline">
+              <view class="student-dot" style="background: {{ct.color}};"></view>
+              <text>{{studentOptions[selectedStudentIndex]}}</text>
+            </view>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="time-grid">
+        <view class="time-item">
+          <view class="form-label">Start</view>
+          <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+            <view class="time-value">{{startTime}}</view>
+          </picker>
+        </view>
+        <view class="time-item">
+          <view class="form-label">End</view>
+          <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+            <view class="time-value">{{endTime}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <textarea class="note-input" placeholder="Note, topic, or reminder" placeholder-class="note-placeholder"
+                value="{{note}}" bindinput="onNoteInput" maxlength="80" auto-height />
+
+      <button class="save-btn" style="background: {{ct.color}};" bindtap="onSave">{{saveButtonText}}</button>
+    </view>
+
+    <view class="list-section">
+      <view class="section-title">{{selectedDate}} Schedule</view>
+      <view wx:if="{{selectedSchedules.length === 0}}" class="soft-empty">No classes on this day</view>
+      <view wx:for="{{selectedSchedules}}" wx:key="id" class="schedule-item">
+        <view class="schedule-accent" style="background: {{item.color}};"></view>
+        <view class="schedule-main">
+          <text class="schedule-name">{{item.studentName}}</text>
+          <view class="schedule-meta">{{item.displayMeta}}</view>
+        </view>
+        <view class="schedule-side">
+          <text class="schedule-time">{{item.startTime}} - {{item.endTime}}</text>
+          <view class="delete-btn" bindtap="onDeleteSchedule" data-id="{{item.id}}">Delete</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-section upcoming-section">
+      <view class="section-title">Upcoming</view>
+      <view wx:if="{{upcomingSchedules.length === 0}}" class="soft-empty">No upcoming classes</view>
+      <view wx:for="{{upcomingSchedules}}" wx:key="id" class="upcoming-item">
+        <view class="upcoming-date">{{item.date}}</view>
+        <view class="upcoming-info">
+          <text class="schedule-name">{{item.studentName}}</text>
+          <text class="schedule-meta">{{item.startTime}} - {{item.endTime}}</text>
+        </view>
+        <view class="upcoming-dot" style="background: {{item.color}};"></view>
+      </view>
+    </view>
+  </block>
+</view>

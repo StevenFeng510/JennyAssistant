@@ -12,6 +12,7 @@ Page({
     showEditModal: false,
     editName: '',
     editTotalLessons: 0,
+    editLessonPrice: 120,
     showEditRecordModal: false,
     editRecordId: '',
     editRecordDate: '',
@@ -30,7 +31,7 @@ Page({
   loadData() {
     const student = storage.getStudent(this.data.studentId)
     if (!student) {
-      wx.showToast({ title: '学生不存在', icon: 'none' })
+      wx.showToast({ title: 'Student not found', icon: 'none' })
       setTimeout(() => wx.navigateBack(), 800)
       return
     }
@@ -57,12 +58,13 @@ Page({
     wx.switchTab({ url: '/pages/record/index/index' })
   },
 
-  // 编辑学生信息
+  // Edit student information.
   onEditStudent() {
     this.setData({
       showEditModal: true,
       editName: this.data.student.name,
-      editTotalLessons: this.data.student.totalLessons
+      editTotalLessons: this.data.student.totalLessons,
+      editLessonPrice: storage.getLessonPrice(this.data.student)
     })
   },
 
@@ -84,22 +86,41 @@ Page({
     this.setData({ editTotalLessons: this.data.editTotalLessons + 1 })
   },
 
+  onEditPriceInput(e) {
+    this.setData({ editLessonPrice: Number(e.detail.value) || 0 })
+  },
+
+  onEditPriceMinus() {
+    if (this.data.editLessonPrice > 10) {
+      this.setData({ editLessonPrice: this.data.editLessonPrice - 10 })
+    }
+  },
+
+  onEditPricePlus() {
+    this.setData({ editLessonPrice: this.data.editLessonPrice + 10 })
+  },
+
   onSaveEdit() {
     const trimmed = this.data.editName.trim()
     if (!trimmed) {
-      wx.showToast({ title: '姓名不能为空', icon: 'none' })
+      wx.showToast({ title: 'Name is required', icon: 'none' })
+      return
+    }
+    if (this.data.editLessonPrice <= 0) {
+      wx.showToast({ title: 'Enter lesson price', icon: 'none' })
       return
     }
     storage.updateStudent(this.data.studentId, {
       name: trimmed,
-      totalLessons: this.data.editTotalLessons
+      totalLessons: this.data.editTotalLessons,
+      lessonPrice: this.data.editLessonPrice
     })
     this.setData({ showEditModal: false })
     this.loadData()
-    wx.showToast({ title: '已保存', icon: 'success' })
+    wx.showToast({ title: 'Saved', icon: 'success' })
   },
 
-  // 编辑上课记录
+  // Edit lesson record.
   onEditRecord(e) {
     const { index } = e.currentTarget.dataset
     const record = this.data.records[index]
@@ -140,20 +161,20 @@ Page({
     }
     this.setData({ showEditRecordModal: false })
     this.loadData()
-    wx.showToast({ title: '已保存', icon: 'success' })
+    wx.showToast({ title: 'Saved', icon: 'success' })
   },
 
   onDeleteRecord(e) {
     const { id } = e.currentTarget.dataset
     const that = this
     wx.showModal({
-      title: '确认删除',
-      content: '删除后课时将恢复，确定吗？',
+      title: 'Delete Record',
+      content: 'This will restore the lesson credit. Continue?',
       success(res) {
         if (res.confirm) {
           storage.deleteRecord(id)
           that.loadData()
-          wx.showToast({ title: '已删除', icon: 'success' })
+          wx.showToast({ title: 'Deleted', icon: 'success' })
         }
       }
     })
@@ -162,13 +183,13 @@ Page({
   onDeleteStudent() {
     const that = this
     wx.showModal({
-      title: '确认删除',
-      content: '删除学生及其所有上课记录，此操作不可恢复？',
+      title: 'Delete Student',
+      content: 'Delete this student and all lesson records? This cannot be undone.',
       confirmColor: '#FF3B30',
       success(res) {
         if (res.confirm) {
           storage.deleteStudent(that.data.studentId)
-          wx.showToast({ title: '已删除', icon: 'success' })
+          wx.showToast({ title: 'Deleted', icon: 'success' })
           setTimeout(() => wx.navigateBack(), 800)
         }
       }

@@ -1,38 +1,77 @@
 <view class="container">
-  <!-- 统计卡片 -->
-  <view class="section-title">课程概览</view>
-  <view class="course-grid">
-    <view class="course-card" wx:for="{{courseStats}}" wx:key="key"
-          bindtap="onTapCourseCard" data-coursekey="{{item.key}}">
-      <view class="course-icon" style="background: {{item.color}};">
-        <text class="course-icon-text">{{item.name[0]}}</text>
+  <view class="hero-title">Welcome back Jenny.</view>
+
+  <scroll-view scroll-x class="course-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="course-row">
+      <view class="course-card" wx:for="{{courseStats}}" wx:key="key"
+            bindtap="onTapCourseCard" data-coursekey="{{item.key}}">
+        <view class="course-icon-soft" style="background: {{item.color}}18;">
+          <app-icon name="{{item.iconName}}" tone="blue" size="42" />
+        </view>
+        <view class="course-name">{{item.name}}</view>
       </view>
-      <view class="course-name">{{item.name}}</view>
-      <view class="course-count">{{item.count}} 位学生</view>
+    </view>
+  </scroll-view>
+
+  <view class="section-head">
+    <view class="section-title">Today's Schedule</view>
+    <view class="section-link" bindtap="onSeeAllSchedule">See All</view>
+  </view>
+
+  <scroll-view scroll-x class="schedule-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="schedule-row">
+      <view wx:if="{{todaySchedules.length === 0}}" class="schedule-card empty-card">
+        <view class="time-pill">Today</view>
+        <view class="schedule-title">No classes scheduled</view>
+        <view class="schedule-student">Create one in Schedule</view>
+      </view>
+      <view wx:for="{{todaySchedules}}" wx:key="id" class="schedule-card"
+            bindtap="onTapSchedule" data-studentid="{{item.studentId}}">
+        <view class="time-pill" style="background: {{item.color}}18; color: {{item.color}};">{{item.startTime}}</view>
+        <view class="schedule-title">{{item.courseName}}</view>
+        <view class="schedule-student">
+          <app-icon name="user" tone="gray" size="24" />
+          <text>{{item.studentName}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section-title">Quick Stats</view>
+  <view class="stats-grid">
+    <view class="stat-box">
+      <view class="stat-label">ACTIVE</view>
+      <view class="stat-value blue">{{totalStudents}}</view>
+      <view class="stat-foot">Students</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-label">TAUGHT</view>
+      <view class="stat-value blue">{{totalHours}}</view>
+      <view class="stat-foot">Hours</view>
+    </view>
+    <view class="stat-box">
+      <view class="stat-label">FEES</view>
+      <view class="stat-value red">{{pendingFees}}</view>
+      <view class="stat-foot">Pending</view>
     </view>
   </view>
 
-  <!-- 最近上课 -->
-  <view class="section-title" style="margin-top: 30rpx;">最近上课</view>
-
-  <view wx:if="{{recentRecords.length === 0}}" class="empty-state">
-    <view class="empty-state-icon">📝</view>
-    <view class="empty-state-text">暂无上课记录</view>
-    <view class="empty-state-hint">去「记录」标签添加第一条记录</view>
-  </view>
-
-  <view wx:else class="record-list">
-    <view class="record-card card" wx:for="{{recentRecords}}" wx:key="id" bindtap="onTapRecord" data-studentid="{{item.studentId}}">
-      <view class="record-left">
-        <view class="record-avatar" style="background: {{item.courseType.color}};">
-          <text class="record-avatar-text">{{item.student.name[0]}}</text>
-        </view>
-        <view class="record-info">
-          <view class="record-name">{{item.student.name}}</view>
-          <view class="record-meta">第{{item.lessonNumber}}课 · {{item.duration}}分钟</view>
-        </view>
+  <view class="section-title">Recent Activity</view>
+  <view class="activity-list">
+    <view wx:if="{{recentRecords.length === 0}}" class="activity-empty">
+      <app-icon name="records" tone="gray" size="42" />
+      <text>No recent activity</text>
+    </view>
+    <view wx:for="{{recentRecords}}" wx:key="id" class="activity-item"
+          bindtap="onTapRecord" data-studentid="{{item.studentId}}">
+      <view class="activity-icon">
+        <app-icon name="check" tone="blue" size="36" />
       </view>
-      <view class="record-date">{{item.date}}</view>
+      <view class="activity-main">
+        <view class="activity-title">{{item.activityTitle}}</view>
+        <view class="activity-meta">{{item.activityMeta}}</view>
+      </view>
+      <app-icon name="chevron" tone="gray" size="28" />
     </view>
   </view>
 </view>

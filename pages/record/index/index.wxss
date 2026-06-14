@@ -1,5 +1,116 @@
 .container {
-  padding: 30rpx;
+  min-height: 100vh;
+  padding: 24rpx 20rpx 150rpx;
+  background: #f2f2f7;
+}
+
+.brand-row {
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+}
+
+.brand-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #0b5f78;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.brand-name {
+  margin-left: 18rpx;
+  color: #085eca;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.brand-action {
+  margin-left: auto;
+}
+
+.page-title {
+  margin: 76rpx 0 34rpx;
+  color: #1c1c1e;
+  font-size: 54rpx;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.small-title {
+  margin: 0;
+  font-size: 44rpx;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.text-link {
+  color: #085eca;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.record-overview-card {
+  margin-bottom: 26rpx;
+  padding: 34rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  box-shadow: 0 6rpx 18rpx rgba(28, 28, 30, 0.08);
+  border: 1rpx solid #e3e5ec;
+}
+
+.record-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+}
+
+.record-student {
+  color: #1c1c1e;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.metric-box {
+  min-height: 106rpx;
+  padding: 24rpx;
+  border-radius: 14rpx;
+  background: #f1f1f6;
+}
+
+.metric-label {
+  color: #3d4353;
+  font-size: 24rpx;
+}
+
+.metric-value {
+  margin-top: 8rpx;
+  font-size: 32rpx;
+  font-weight: 850;
+}
+
+.metric-value.blue {
+  color: #085eca;
+}
+
+.metric-value.green {
+  color: #087d3a;
 }
 
 .form-card {
@@ -86,7 +197,6 @@
   box-sizing: border-box;
 }
 
-/* 保存按钮 */
 .save-btn {
   margin-top: 60rpx;
   background: #4A90D9;
@@ -100,4 +210,30 @@
 
 .save-btn::after {
   border: none;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 180rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(8, 94, 202, 0.22);
+  z-index: 100;
+}
+
+.empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  background: #e9e9ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

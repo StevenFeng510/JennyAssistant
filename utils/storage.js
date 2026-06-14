@@ -1,20 +1,23 @@
 const COURSE_TYPES = [
-  { key: 'raz', name: 'RAZ', color: '#4A90D9', iconClass: 'icon-book' },
-  { key: 'grammar', name: 'Grammar', color: '#34C759', iconClass: 'icon-check' },
-  { key: 'think', name: 'Think', color: '#FF9500', iconClass: 'icon-light' },
-  { key: 'phonics', name: 'Phonics', color: '#AF52DE', iconClass: 'icon-sound' }
+  { key: 'raz', name: 'RAZ', color: '#085ECA', iconName: 'book' },
+  { key: 'grammar', name: 'Grammar', color: '#34C759', iconName: 'grammar' },
+  { key: 'think', name: 'Think', color: '#FF9500', iconName: 'think' },
+  { key: 'phonics', name: 'Phonics', color: '#AF52DE', iconName: 'phonics' }
 ]
 
 function getCourseType(key) {
   return COURSE_TYPES.find(c => c.key === key) || COURSE_TYPES[0]
 }
 
-// 生成唯一ID
 function genId() {
   return Date.now().toString(36) + Math.random().toString(36).substr(2, 5)
 }
 
-// ===== 学生操作 =====
+function getLessonPrice(student) {
+  return Number(student && student.lessonPrice) || 120
+}
+
+// ===== Student operations =====
 function getStudents() {
   return wx.getStorageSync('students') || []
 }
@@ -23,7 +26,7 @@ function saveStudents(students) {
   wx.setStorageSync('students', students)
 }
 
-function addStudent(name, courseType, totalLessons, lessonDuration) {
+function addStudent(name, courseType, totalLessons, lessonDuration, lessonPrice) {
   const students = getStudents()
   const student = {
     id: genId(),
@@ -31,6 +34,7 @@ function addStudent(name, courseType, totalLessons, lessonDuration) {
     courseType,
     totalLessons: Number(totalLessons),
     lessonDuration: Number(lessonDuration) || 60,
+    lessonPrice: Number(lessonPrice) || 120,
     createdAt: Date.now()
   }
   students.push(student)
@@ -56,12 +60,15 @@ function updateStudent(id, data) {
 function deleteStudent(id) {
   const students = getStudents().filter(s => s.id !== id)
   saveStudents(students)
-  // 同时删除该学生的所有记录
+  // Remove this student's records at the same time.
   const records = getRecords().filter(r => r.studentId !== id)
   saveRecords(records)
+  // Remove this student's schedules at the same time.
+  const schedules = getSchedules().filter(s => s.studentId !== id)
+  saveSchedules(schedules)
 }
 
-// ===== 上课记录操作 =====
+// ===== Lesson record operations =====
 function getRecords() {
   return wx.getStorageSync('records') || []
 }
@@ -93,6 +100,46 @@ function addRecord(studentId, date, duration, lessonNumber, content) {
 function deleteRecord(id) {
   const records = getRecords().filter(r => r.id !== id)
   saveRecords(records)
+}
+
+// ===== Schedule operations =====
+function getSchedules() {
+  return wx.getStorageSync('schedules') || []
+}
+
+function saveSchedules(schedules) {
+  wx.setStorageSync('schedules', schedules)
+}
+
+function getStudentSchedules(studentId) {
+  return getSchedules().filter(s => s.studentId === studentId)
+}
+
+function getSchedulesByDate(date) {
+  return getSchedules()
+    .filter(s => s.date === date)
+    .sort((a, b) => a.startTime.localeCompare(b.startTime))
+}
+
+function addSchedule(studentId, date, startTime, endTime, note) {
+  const schedules = getSchedules()
+  const schedule = {
+    id: genId(),
+    studentId,
+    date,
+    startTime,
+    endTime,
+    note: note || '',
+    createdAt: Date.now()
+  }
+  schedules.push(schedule)
+  saveSchedules(schedules)
+  return schedule
+}
+
+function deleteSchedule(id) {
+  const schedules = getSchedules().filter(s => s.id !== id)
+  saveSchedules(schedules)
 }
 
 // ===== 统计计算 =====
@@ -127,15 +174,22 @@ module.exports = {
   COURSE_TYPES,
   getCourseType,
   genId,
+  getLessonPrice,
   getStudents,
   addStudent,
   getStudent,
   updateStudent,
   deleteStudent,
   getRecords,
+  saveRecords,
   getStudentRecords,
   addRecord,
   deleteRecord,
+  getSchedules,
+  getStudentSchedules,
+  getSchedulesByDate,
+  addSchedule,
+  deleteSchedule,
   getStudentStats,
   getDashboardStats
 }

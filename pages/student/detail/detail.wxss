@@ -3,7 +3,6 @@
   padding-bottom: 80rpx;
 }
 
-/* 头部卡片 */
 .header-card {
   background: #fff;
   border-radius: 24rpx;
@@ -42,10 +41,16 @@
   font-weight: 600;
   padding: 10rpx 30rpx;
   border-radius: 24rpx;
-  margin-bottom: 32rpx;
+  margin-bottom: 12rpx;
 }
 
-/* 环形进度 */
+.price-pill {
+  color: #4c5260;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
 .ring-container {
   margin-top: 20rpx;
 }
@@ -82,7 +87,6 @@
   margin-top: 4rpx;
 }
 
-/* 统计行 */
 .stats-row {
   display: flex;
   justify-content: space-between;
@@ -98,7 +102,6 @@
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
 }
 
-/* 记录上课按钮 */
 .record-btn {
   margin-top: 30rpx;
   background: #4A90D9;
@@ -114,7 +117,6 @@
   border: none;
 }
 
-/* 时间线 */
 .section-title {
   font-size: 32rpx;
   font-weight: 600;
@@ -206,7 +208,6 @@
   color: #ff3b30;
 }
 
-/* 编辑信息链接 */
 .edit-link {
   font-size: 24rpx;
   color: #4A90D9;
@@ -214,7 +215,6 @@
   padding: 6rpx 16rpx;
 }
 
-/* 删除学生 */
 .delete-student {
   text-align: center;
   padding: 40rpx;
@@ -223,7 +223,17 @@
   color: #ff3b30;
 }
 
-/* 弹窗 */
+.empty-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  background: #e9e9ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .modal-mask {
   position: fixed;
   top: 0;
@@ -305,8 +315,35 @@
 .stepper-value {
   font-size: 32rpx;
   font-weight: 700;
-  min-width: 120rpx;
+  min-width: 180rpx;
   text-align: center;
+}
+
+.price-input-wrap {
+  min-width: 240rpx;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.currency {
+  color: #333;
+  font-size: 26rpx;
+  font-weight: 700;
+  margin-right: 10rpx;
+}
+
+.price-input {
+  width: 120rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  color: #333;
+  font-size: 32rpx;
+  font-weight: 700;
+  text-align: left;
+  padding: 0;
 }
 
 .modal-btns {

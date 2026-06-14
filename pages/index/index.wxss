@@ -1,123 +1,221 @@
 .container {
-  padding: 30rpx;
+  padding: 40rpx 28rpx 130rpx;
+  background: #f2f2f7;
+  min-height: 100vh;
+}
+
+.hero-title {
+  color: #1c1c1e;
+  font-size: 46rpx;
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 34rpx;
+  margin-bottom: 16rpx;
 }
 
 .section-title {
   font-size: 30rpx;
-  font-weight: 600;
-  margin-bottom: 20rpx;
-  color: #333;
+  font-weight: 800;
+  margin: 34rpx 0 16rpx;
+  color: #1c1c1e;
 }
 
-/* 课程统计网格 */
-.course-grid {
+.section-head .section-title {
+  margin: 0;
+}
+
+.section-link {
+  color: #085eca;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.course-scroll {
+  margin-top: 44rpx;
+  white-space: nowrap;
+}
+
+.course-row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  gap: 22rpx;
+  padding-bottom: 6rpx;
 }
 
 .course-card {
-  width: 48%;
+  flex-shrink: 0;
+  width: 176rpx;
+  height: 180rpx;
   background: #fff;
-  border-radius: 20rpx;
-  padding: 24rpx;
-  margin-bottom: 16rpx;
-  box-sizing: border-box;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
-  border: 1rpx solid rgba(0, 0, 0, 0.04);
-}
-
-.course-icon {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 16rpx;
+  border-radius: 18rpx;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16rpx;
+  box-shadow: 0 8rpx 22rpx rgba(28, 28, 30, 0.06);
 }
 
-.course-icon-text {
-  color: #fff;
-  font-size: 30rpx;
-  font-weight: 700;
-}
-
-.course-icon-img {
-  width: 36rpx;
-  height: 36rpx;
-}
-
-.course-name {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #333;
-}
-
-.course-count {
-  font-size: 24rpx;
-  color: #999;
-  margin-top: 4rpx;
-}
-
-/* 最近上课记录 */
-.record-list {
-  margin-top: 10rpx;
-}
-
-.record-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24rpx 30rpx;
-}
-
-.record-left {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-}
-
-.record-avatar {
-  width: 72rpx;
-  height: 72rpx;
+.course-icon-soft {
+  width: 58rpx;
+  height: 58rpx;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.record-avatar-text {
-  color: #fff;
-  font-size: 28rpx;
-  font-weight: 700;
+.course-name {
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #1c1c1e;
 }
 
-.record-info {
+.schedule-scroll {
+  white-space: nowrap;
+}
+
+.schedule-row {
+  display: flex;
+  gap: 24rpx;
+  padding: 4rpx 0 8rpx;
+}
+
+.schedule-card {
+  flex-shrink: 0;
+  width: 430rpx;
+  min-height: 166rpx;
+  padding: 26rpx;
+  border-radius: 18rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 22rpx rgba(28, 28, 30, 0.06);
+}
+
+.time-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eaf4ff;
+  color: #085eca;
+  font-size: 24rpx;
+}
+
+.schedule-title {
+  margin-top: 26rpx;
+  color: #1c1c1e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.schedule-student {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: #4c5260;
+  font-size: 26rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.stat-box {
+  height: 150rpx;
+  background: #fff;
+  border-radius: 16rpx;
   display: flex;
   flex-direction: column;
-  gap: 6rpx;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 22rpx rgba(28, 28, 30, 0.06);
 }
 
-.record-name {
+.stat-label {
+  color: #4c5260;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.stat-value {
   font-size: 28rpx;
-  font-weight: 600;
-  color: #333;
+  font-weight: 800;
+  margin-top: 6rpx;
 }
 
-.record-meta {
-  font-size: 24rpx;
-  color: #999;
+.stat-value.blue {
+  color: #085eca;
 }
 
-.record-date {
+.stat-value.red {
+  color: #c4161c;
+}
+
+.stat-foot {
+  color: #4c5260;
   font-size: 22rpx;
-  color: #bbb;
+  margin-top: 4rpx;
 }
 
-/* 空状态 */
-.empty-state-hint {
-  font-size: 24rpx;
-  color: #ccc;
-  margin-top: 10rpx;
+.activity-list {
+  overflow: hidden;
+  border-radius: 18rpx;
+  background: #fff;
+  box-shadow: 0 8rpx 22rpx rgba(28, 28, 30, 0.06);
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #eef0f5;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 50%;
+  background: #eaf4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-main {
+  flex: 1;
+  margin-left: 22rpx;
+}
+
+.activity-title {
+  color: #1c1c1e;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.activity-meta {
+  color: #4c5260;
+  font-size: 23rpx;
+  margin-top: 4rpx;
+}
+
+.activity-empty {
+  height: 156rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  color: #8e8e93;
+  font-size: 26rpx;
 }

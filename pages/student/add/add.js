@@ -6,7 +6,8 @@ Page({
     courseTypes: storage.COURSE_TYPES,
     selectedCourseIndex: 0,
     totalLessons: 20,
-    lessonDuration: 60
+    lessonDuration: 60,
+    lessonPrice: 120
   },
 
   onNameInput(e) {
@@ -47,23 +48,41 @@ Page({
     }
   },
 
+  onPriceInput(e) {
+    this.setData({ lessonPrice: Number(e.detail.value) || 0 })
+  },
+
+  onPriceMinus() {
+    if (this.data.lessonPrice > 10) {
+      this.setData({ lessonPrice: this.data.lessonPrice - 10 })
+    }
+  },
+
+  onPricePlus() {
+    this.setData({ lessonPrice: this.data.lessonPrice + 10 })
+  },
+
   formatDuration(min) {
     const h = Math.floor(min / 60)
     const m = min % 60
-    if (h > 0 && m > 0) return h + '小时' + m + '分钟'
-    if (h > 0) return h + '小时'
-    return m + '分钟'
+    if (h > 0 && m > 0) return h + 'h ' + m + 'm'
+    if (h > 0) return h + 'h'
+    return m + 'm'
   },
 
   onSave() {
-    const { name, selectedCourseIndex, courseTypes, totalLessons, lessonDuration } = this.data
+    const { name, selectedCourseIndex, courseTypes, totalLessons, lessonDuration, lessonPrice } = this.data
     const trimmed = name.trim()
     if (!trimmed) {
-      wx.showToast({ title: '请输入学生姓名', icon: 'none' })
+      wx.showToast({ title: 'Enter student name', icon: 'none' })
       return
     }
-    storage.addStudent(trimmed, courseTypes[selectedCourseIndex].key, totalLessons, lessonDuration)
-    wx.showToast({ title: '添加成功', icon: 'success' })
+    if (lessonPrice <= 0) {
+      wx.showToast({ title: 'Enter lesson price', icon: 'none' })
+      return
+    }
+    storage.addStudent(trimmed, courseTypes[selectedCourseIndex].key, totalLessons, lessonDuration, lessonPrice)
+    wx.showToast({ title: 'Student added', icon: 'success' })
     setTimeout(() => wx.navigateBack(), 800)
   }
 })

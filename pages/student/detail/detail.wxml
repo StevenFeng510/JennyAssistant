@@ -1,5 +1,4 @@
 <view class="container" wx:if="{{student}}">
-  <!-- 头部卡片 -->
   <view class="header-card">
     <view class="header-avatar" style="background: {{ct.color}};">
       <text class="header-avatar-text">{{student.name[0]}}</text>
@@ -8,46 +7,45 @@
     <view class="course-tag" style="background: {{ct.color}}22; color: {{ct.color}};">
       {{ct.name}}
     </view>
-    <view class="edit-link" bindtap="onEditStudent">编辑信息</view>
+    <view class="price-pill">CNY {{student.lessonPrice || 120}} per lesson</view>
+    <view class="edit-link" bindtap="onEditStudent">Edit Info</view>
 
-    <!-- 环形进度 -->
     <view class="ring-container">
       <view class="ring" style="background: conic-gradient({{ct.color}} {{progress * 360}}deg, #f0f0f0 {{progress * 360}}deg);">
         <view class="ring-inner">
           <text class="ring-percent">{{progressPercent}}%</text>
-          <text class="ring-label">已消耗</text>
+          <text class="ring-label">Consumed</text>
         </view>
       </view>
     </view>
   </view>
 
-  <!-- 统计行 -->
   <view class="stats-row">
     <view class="stat-card">
       <text class="stat-value" style="color: #999;">{{student.totalLessons}}</text>
-      <text class="stat-label">总课时</text>
+      <text class="stat-label">Total</text>
     </view>
     <view class="stat-card">
       <text class="stat-value" style="color: {{ct.color}};">{{consumed}}</text>
-      <text class="stat-label">已消耗</text>
+      <text class="stat-label">Consumed</text>
     </view>
     <view class="stat-card">
       <text class="stat-value" style="color: {{remaining > 5 ? '#34C759' : '#FF3B30'}};">{{remaining}}</text>
-      <text class="stat-label">剩余</text>
+      <text class="stat-label">Remaining</text>
     </view>
   </view>
 
-  <!-- 记录上课按钮 -->
   <button class="record-btn" style="background: {{ct.color}};" bindtap="onRecordLesson">
-    记录上课
+    Record Lesson
   </button>
 
-  <!-- 上课时间线 -->
-  <view class="section-title">上课记录</view>
+  <view class="section-title">Lesson Records</view>
 
   <view wx:if="{{records.length === 0}}" class="empty-state">
-    <view class="empty-state-icon">📝</view>
-    <view class="empty-state-text">暂无上课记录</view>
+    <view class="empty-icon">
+      <app-icon name="records" tone="gray" size="60" />
+    </view>
+    <view class="empty-state-text">No lesson records</view>
   </view>
 
   <view wx:else class="timeline">
@@ -58,69 +56,77 @@
         <view class="timeline-header">
           <text class="timeline-date">{{item.date}}</text>
           <view class="timeline-badge" style="background: {{ct.color}}15; color: {{ct.color}};">
-            第{{item.lessonNumber}}课
+            Lesson {{item.lessonNumber}}
           </view>
         </view>
         <view class="timeline-meta">
-          <text>{{item.duration}}分钟</text>
+          <text>{{item.duration}} min</text>
           <text wx:if="{{item.content}}" class="timeline-content-text">{{item.content}}</text>
         </view>
         <view class="timeline-actions">
-          <text class="timeline-edit" catchtap="onEditRecord" data-id="{{item.id}}" data-index="{{index}}">编辑</text>
-          <text class="timeline-delete" catchtap="onDeleteRecord" data-id="{{item.id}}">删除</text>
+          <text class="timeline-edit" catchtap="onEditRecord" data-id="{{item.id}}" data-index="{{index}}">Edit</text>
+          <text class="timeline-delete" catchtap="onDeleteRecord" data-id="{{item.id}}">Delete</text>
         </view>
       </view>
     </view>
   </view>
 
-  <!-- 删除学生 -->
-  <view class="delete-student" bindtap="onDeleteStudent">删除该学生</view>
+  <view class="delete-student" bindtap="onDeleteStudent">Delete Student</view>
 </view>
 
-<!-- 编辑学生弹窗 -->
 <view class="modal-mask" wx:if="{{showEditModal}}" bindtap="onCloseEditModal">
   <view class="modal-content" catchtap="">
-    <view class="modal-title">编辑学生信息</view>
+    <view class="modal-title">Edit Student</view>
     <view class="form-item">
-      <view class="form-label">姓名</view>
+      <view class="form-label">Name</view>
       <input class="modal-input" value="{{editName}}" bindinput="onEditNameInput" />
     </view>
     <view class="form-item">
-      <view class="form-label">总课时</view>
+      <view class="form-label">Total Lessons</view>
       <view class="stepper">
         <view class="stepper-btn" bindtap="onEditLessonsMinus">-</view>
-        <view class="stepper-value">{{editTotalLessons}} 节</view>
+        <view class="stepper-value">{{editTotalLessons}} Lessons</view>
         <view class="stepper-btn" bindtap="onEditLessonsPlus">+</view>
       </view>
     </view>
+    <view class="form-item">
+      <view class="form-label">Lesson Price</view>
+      <view class="stepper">
+        <view class="stepper-btn" bindtap="onEditPriceMinus">-</view>
+        <view class="price-input-wrap">
+          <text class="currency">CNY</text>
+          <input class="price-input" type="digit" value="{{editLessonPrice}}" bindinput="onEditPriceInput" />
+        </view>
+        <view class="stepper-btn" bindtap="onEditPricePlus">+</view>
+      </view>
+    </view>
     <view class="modal-btns">
-      <view class="modal-btn cancel" bindtap="onCloseEditModal">取消</view>
-      <view class="modal-btn confirm" bindtap="onSaveEdit">保存</view>
+      <view class="modal-btn cancel" bindtap="onCloseEditModal">Cancel</view>
+      <view class="modal-btn confirm" bindtap="onSaveEdit">Save</view>
     </view>
   </view>
 </view>
 
-<!-- 编辑上课记录弹窗 -->
 <view class="modal-mask" wx:if="{{showEditRecordModal}}" bindtap="onCloseEditRecordModal">
   <view class="modal-content" catchtap="">
-    <view class="modal-title">编辑上课记录</view>
+    <view class="modal-title">Edit Record</view>
     <view class="form-item">
-      <view class="form-label">日期</view>
+      <view class="form-label">Date</view>
       <picker mode="date" value="{{editRecordDate}}" bindchange="onEditRecordDate">
         <view class="picker-value">{{editRecordDate}}</view>
       </picker>
     </view>
     <view class="form-item">
-      <view class="form-label">时长（分钟）</view>
+      <view class="form-label">Duration (minutes)</view>
       <input class="modal-input" type="number" value="{{editRecordDuration}}" bindinput="onEditRecordDurationInput" />
     </view>
     <view class="form-item">
-      <view class="form-label">学习内容</view>
+      <view class="form-label">Lesson Notes</view>
       <textarea class="modal-textarea" value="{{editRecordContent}}" bindinput="onEditRecordContentInput" auto-height maxlength="500" />
     </view>
     <view class="modal-btns">
-      <view class="modal-btn cancel" bindtap="onCloseEditRecordModal">取消</view>
-      <view class="modal-btn confirm" bindtap="onSaveEditRecord">保存</view>
+      <view class="modal-btn cancel" bindtap="onCloseEditRecordModal">Cancel</view>
+      <view class="modal-btn confirm" bindtap="onSaveEditRecord">Save</view>
     </view>
   </view>
 </view>

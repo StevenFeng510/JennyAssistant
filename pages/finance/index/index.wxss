@@ -1,0 +1,290 @@
+page {
+  background: #f2f2f7;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 150rpx;
+}
+
+.page-title {
+  color: #1c1c1e;
+  font-size: 52rpx;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.page-subtitle {
+  margin-top: 12rpx;
+  color: #3d4353;
+  font-size: 28rpx;
+}
+
+.revenue-card,
+.trend-card,
+.transaction-card,
+.empty-card {
+  background: #fff;
+  border: 1rpx solid #e3e5ec;
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 18rpx rgba(28, 28, 30, 0.06);
+}
+
+.revenue-card {
+  position: relative;
+  margin-top: 42rpx;
+  padding: 42rpx 44rpx;
+  overflow: hidden;
+}
+
+.card-label {
+  color: #4c5260;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.revenue-value {
+  margin-top: 16rpx;
+  color: #087d3a;
+  font-size: 46rpx;
+  font-weight: 850;
+}
+
+.cash-icon {
+  position: absolute;
+  top: 48rpx;
+  right: 46rpx;
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 16rpx;
+  background: #dcf8e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.divider {
+  height: 1rpx;
+  margin: 34rpx 0 26rpx;
+  background: #eef0f5;
+}
+
+.finance-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 32rpx;
+}
+
+.finance-row > view {
+  flex: 1;
+  min-width: 0;
+}
+
+.finance-label {
+  color: #4c5260;
+  font-size: 26rpx;
+}
+
+.finance-value {
+  margin-top: 6rpx;
+  color: #1c1c1e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.finance-value.red {
+  color: #c4161c;
+}
+
+.trend-card {
+  margin-top: 40rpx;
+  padding: 34rpx 32rpx 30rpx;
+}
+
+.card-head,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title,
+.section-title {
+  color: #1c1c1e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.trend-switch {
+  display: flex;
+  padding: 6rpx;
+  border-radius: 14rpx;
+  background: #f1f1f6;
+}
+
+.trend-option {
+  min-width: 96rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  border-radius: 10rpx;
+  color: #3d4353;
+  font-size: 24rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.trend-option.active {
+  background: #fff;
+  color: #085eca;
+  box-shadow: 0 4rpx 12rpx rgba(28, 28, 30, 0.08);
+}
+
+.period-switch {
+  width: 420rpx;
+  max-width: 100%;
+  height: 58rpx;
+  margin: 28rpx auto 0;
+  padding: 0 12rpx;
+  border-radius: 999rpx;
+  background: #f1f1f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.period-arrow {
+  width: 62rpx;
+  height: 46rpx;
+  line-height: 46rpx;
+  border-radius: 999rpx;
+  color: #085eca;
+  font-size: 30rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.period-arrow.disabled {
+  color: #c7c7cc;
+}
+
+.period-label {
+  flex: 1;
+  min-width: 0;
+  color: #1c1c1e;
+  font-size: 24rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.bar-chart {
+  height: 292rpx;
+  margin-top: 32rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.bar-item {
+  width: 82rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bar {
+  width: 74rpx;
+  min-height: 8rpx;
+  border-radius: 8rpx 8rpx 0 0;
+  background: #085eca;
+}
+
+.bar-label {
+  margin-top: 16rpx;
+  color: #737a8c;
+  font-size: 20rpx;
+}
+
+.section-head {
+  margin: 42rpx 6rpx 18rpx;
+}
+
+.section-link {
+  color: #085eca;
+  font-size: 28rpx;
+}
+
+.transaction-card {
+  min-height: 116rpx;
+  margin-bottom: 22rpx;
+  padding: 24rpx 22rpx;
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #dfeaf7;
+  color: #085eca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 850;
+}
+
+.transaction-main {
+  flex: 1;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.transaction-name {
+  color: #1c1c1e;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.transaction-title {
+  margin-top: 4rpx;
+  color: #3d4353;
+  font-size: 24rpx;
+}
+
+.transaction-title.danger {
+  color: #c4161c;
+}
+
+.transaction-side {
+  margin-right: 14rpx;
+  text-align: right;
+}
+
+.transaction-amount {
+  font-size: 28rpx;
+  font-weight: 850;
+}
+
+.transaction-amount.green {
+  color: #087d3a;
+}
+
+.transaction-amount.red {
+  color: #c4161c;
+}
+
+.transaction-time {
+  margin-top: 4rpx;
+  color: #3d4353;
+  font-size: 22rpx;
+}
+
+.empty-card {
+  height: 150rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  color: #737a8c;
+}

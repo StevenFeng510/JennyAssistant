@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="page-title">Finances</view>
+  <view class="page-subtitle">Revenue calculated from lessons and lesson price.</view>
+
+  <view class="revenue-card">
+    <view class="revenue-copy">
+      <view class="card-label">EXPECTED REVENUE</view>
+      <view class="revenue-value">{{expectedRevenue}}</view>
+    </view>
+    <view class="cash-icon">
+      <app-icon name="cash" tone="green" size="52" />
+    </view>
+    <view class="divider"></view>
+    <view class="finance-row">
+      <view>
+        <view class="finance-label">Pending Revenue</view>
+        <view class="finance-value red">{{pendingPayments}}</view>
+      </view>
+      <view>
+        <view class="finance-label">Actual Revenue</view>
+        <view class="finance-value">{{collectedFees}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="trend-card">
+    <view class="card-head">
+      <view class="card-title">Revenue Trends</view>
+      <view class="trend-switch">
+        <view class="trend-option {{trendMode === 'week' ? 'active' : ''}}" bindtap="onTrendModeTap" data-mode="week">Week</view>
+        <view class="trend-option {{trendMode === 'month' ? 'active' : ''}}" bindtap="onTrendModeTap" data-mode="month">Month</view>
+      </view>
+    </view>
+    <view class="period-switch">
+      <view class="period-arrow" bindtap="onPrevPeriod">&lt;</view>
+      <view class="period-label">{{periodLabel}}</view>
+      <view class="period-arrow {{canNextPeriod ? '' : 'disabled'}}" bindtap="onNextPeriod">&gt;</view>
+    </view>
+    <view class="bar-chart">
+      <view class="bar-item" wx:for="{{trend}}" wx:key="label">
+        <view class="bar" style="height: {{item.height}}rpx;"></view>
+        <view class="bar-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">Recent Transactions</view>
+    <view class="section-link">View All</view>
+  </view>
+
+  <view wx:if="{{transactions.length === 0}}" class="empty-card">
+    <app-icon name="wallet" tone="gray" size="54" />
+    <text>No transactions yet</text>
+  </view>
+
+  <view wx:for="{{transactions}}" wx:key="id" class="transaction-card">
+    <view class="avatar">{{item.initial}}</view>
+    <view class="transaction-main">
+      <view class="transaction-name">{{item.name}}</view>
+      <view class="transaction-title {{item.amountTone === 'red' ? 'danger' : ''}}">{{item.title}}</view>
+    </view>
+    <view class="transaction-side">
+      <view class="transaction-amount {{item.amountTone}}">{{item.amountText}}</view>
+      <view class="transaction-time">{{item.time}}</view>
+    </view>
+    <app-icon name="chevron" tone="gray" size="28" />
+  </view>
+</view>

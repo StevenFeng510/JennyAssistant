@@ -1,14 +1,15 @@
 <view class="container">
-  <!-- 搜索 -->
+  <view class="page-title">Students</view>
+
   <view class="search-bar">
-    <input class="search-input" placeholder="搜索学生" placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchText}}" />
+    <app-icon name="search" tone="gray" size="36" />
+    <input class="search-input" placeholder="Search students..." placeholder-class="search-placeholder" bindinput="onSearchInput" value="{{searchText}}" />
   </view>
 
-  <!-- 课程筛选 -->
   <scroll-view scroll-x class="filter-scroll">
     <view class="filter-bar">
       <view class="filter-chip {{selectedCourse === '' ? 'active' : ''}}" bindtap="onCourseTap" data-key="">
-        <text>全部</text>
+        <text>All</text>
       </view>
       <view wx:for="{{courseTypes}}" wx:key="key"
             class="filter-chip {{selectedCourse === item.key ? 'active' : ''}}"
@@ -19,33 +20,31 @@
     </view>
   </scroll-view>
 
-  <!-- 空状态 -->
   <view wx:if="{{filteredStudents.length === 0 && students.length === 0}}" class="empty-state">
-    <view class="empty-state-icon">👤</view>
-    <view class="empty-state-text">还没有学生</view>
-    <view class="empty-state-hint">点击下方按钮添加第一位学生</view>
+    <view class="empty-icon">
+      <app-icon name="students" tone="gray" size="64" />
+    </view>
+    <view class="empty-state-text">No students yet</view>
+    <view class="empty-state-hint">Add your first student to begin.</view>
   </view>
 
-  <!-- 学生列表 -->
   <view class="student-list">
-    <view class="student-card card" wx:for="{{filteredStudents}}" wx:key="id"
+    <view class="student-card" wx:for="{{filteredStudents}}" wx:key="id"
           bindtap="onTapStudent" data-id="{{item.id}}">
       <view class="student-avatar" style="background: {{item.ct.color}};">
         <text class="student-avatar-text">{{item.name[0]}}</text>
+        <view class="status-dot {{item.online ? 'online' : ''}}"></view>
       </view>
       <view class="student-info">
         <view class="student-name">{{item.name}}</view>
-        <view class="student-meta">剩余 {{item.remaining}} / {{item.totalLessons}} 节</view>
-        <view class="progress-bar">
-          <view class="progress-bar-inner" style="width: {{item.progress * 100}}%; background: {{item.ct.color}};"></view>
-        </view>
+        <view class="student-meta">{{item.level}} • {{item.grade}}</view>
       </view>
-      <view class="student-arrow">›</view>
+      <view class="student-date">{{item.lastSeen}}</view>
+      <app-icon name="chevron" tone="gray" size="28" />
     </view>
   </view>
 
-  <!-- 添加按钮 -->
   <view class="fab-btn" bindtap="onAddStudent">
-    <text class="fab-text">+</text>
+    <app-icon name="plus" tone="blue" size="40" />
   </view>
 </view>

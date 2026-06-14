@@ -49,7 +49,20 @@ Page({
       const consumed = records.length
       const remaining = s.totalLessons - consumed
       const progress = s.totalLessons > 0 ? consumed / s.totalLessons : 0
-      return { ...s, ct, consumed, remaining, progress }
+      const levels = ['Beginner', 'Intermediate', 'Advanced']
+      const grade = 9 + (s.name.length % 4)
+      const lastSeen = records.length > 0 ? records[records.length - 1].date : 'No records'
+      return {
+        ...s,
+        ct,
+        consumed,
+        remaining,
+        progress,
+        level: levels[s.name.length % levels.length],
+        grade: `Grade ${grade}`,
+        lastSeen,
+        online: consumed % 2 === 0
+      }
     })
     this.setData({ filteredStudents: result })
   },

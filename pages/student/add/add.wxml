@@ -1,14 +1,12 @@
 <view class="container">
   <view class="card form-card">
-    <!-- 姓名 -->
     <view class="form-item">
-      <view class="form-label">学生姓名</view>
-      <input class="form-input" placeholder="请输入姓名" bindinput="onNameInput" value="{{name}}" />
+      <view class="form-label">Student Name</view>
+      <input class="form-input" placeholder="Enter name" bindinput="onNameInput" value="{{name}}" />
     </view>
 
-    <!-- 课程类型 -->
     <view class="form-item">
-      <view class="form-label">课程类型</view>
+      <view class="form-label">Course Type</view>
       <view class="course-picker">
         <view wx:for="{{courseTypes}}" wx:key="key"
               class="course-option {{selectedCourseIndex === index ? 'selected' : ''}}"
@@ -20,27 +18,36 @@
       </view>
     </view>
 
-    <!-- 报课节数 -->
     <view class="form-item">
-      <view class="form-label">报课节数</view>
+      <view class="form-label">Purchased Lessons</view>
       <view class="stepper">
         <view class="stepper-btn" bindtap="onMinus">-</view>
-        <view class="stepper-value">{{totalLessons}} 节</view>
+        <view class="stepper-value">{{totalLessons}} Lessons</view>
         <view class="stepper-btn" bindtap="onPlus">+</view>
       </view>
     </view>
 
-    <!-- 单次课时 -->
     <view class="form-item">
-      <view class="form-label">单次课时</view>
+      <view class="form-label">Lesson Duration</view>
       <view class="stepper">
         <view class="stepper-btn" bindtap="onDurationMinus">-</view>
-        <view class="stepper-value">{{lessonDuration >= 60 ? (lessonDuration / 60) + ' 小时' : lessonDuration + ' 分钟'}}</view>
+        <view class="stepper-value">{{lessonDuration >= 60 ? (lessonDuration / 60) + ' h' : lessonDuration + ' min'}}</view>
         <view class="stepper-btn" bindtap="onDurationPlus">+</view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">Lesson Price</view>
+      <view class="price-row">
+        <view class="stepper-btn" bindtap="onPriceMinus">-</view>
+        <view class="price-input-wrap">
+          <text class="currency">CNY</text>
+          <input class="price-input" type="digit" value="{{lessonPrice}}" bindinput="onPriceInput" />
+        </view>
+        <view class="stepper-btn" bindtap="onPricePlus">+</view>
       </view>
     </view>
   </view>
 
-  <!-- 保存按钮 -->
-  <button class="save-btn" bindtap="onSave">保存</button>
+  <button class="save-btn" bindtap="onSave">Save Student</button>
 </view>

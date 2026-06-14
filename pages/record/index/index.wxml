@@ -1,60 +1,99 @@
 <view class="container">
-  <view class="card form-card">
-    <!-- 选择学生 (非快捷模式) -->
-    <view wx:if="{{mode !== 'quick'}}" class="form-item">
-      <view class="form-label">选择学生</view>
-      <picker range="{{studentOptions}}" value="{{selectedStudentIndex}}" bindchange="onStudentChange">
-        <view class="picker-value">
-          <text>{{studentOptions[selectedStudentIndex] || '请选择'}}</text>
-          <text class="picker-arrow">▸</text>
-        </view>
-      </picker>
+  <block wx:if="{{mode === 'overview'}}">
+    <view class="page-title">Records</view>
+
+    <view wx:if="{{recordCards.length === 0}}" class="empty-state">
+      <view class="empty-icon">
+        <app-icon name="records" tone="gray" size="62" />
+      </view>
+      <view class="empty-state-text">No records yet</view>
+      <view class="empty-state-hint">Add students and record lessons to see progress.</view>
     </view>
 
-    <!-- 快捷模式显示当前学生 -->
-    <view wx:else class="form-item">
-      <view class="form-label">当前学生</view>
-      <view class="student-display">
-        <view class="student-dot" style="background: {{ct.color}};"></view>
-        <text class="student-display-name">{{targetStudent.name}}</text>
+    <view class="record-overview-card" wx:for="{{recordCards}}" wx:key="id" bindtap="onTapCard" data-id="{{item.id}}">
+      <view class="record-card-head">
+        <view class="record-student">{{item.name}}</view>
+        <app-icon name="chevron" tone="gray" size="30" />
+      </view>
+      <view class="metric-grid">
+        <view class="metric-box">
+          <view class="metric-label">Total Lessons</view>
+          <view class="metric-value blue">{{item.totalLessons}}</view>
+        </view>
+        <view class="metric-box">
+          <view class="metric-label">Total Hours</view>
+          <view class="metric-value blue">{{item.totalHours}}</view>
+        </view>
+        <view class="metric-box">
+          <view class="metric-label">Consumed Lessons</view>
+          <view class="metric-value green">{{item.consumedLessons}}</view>
+        </view>
+        <view class="metric-box">
+          <view class="metric-label">Consumed Hours</view>
+          <view class="metric-value green">{{item.consumedHours}}</view>
+        </view>
       </view>
     </view>
 
-    <!-- 日期 -->
-    <view class="form-item">
-      <view class="form-label">上课日期</view>
-      <picker mode="date" value="{{date}}" bindchange="onDateChange">
-        <view class="picker-value">
-          <text>{{date}}</text>
-          <text class="picker-arrow">▸</text>
+    <view class="fab-btn" bindtap="onCreateRecord">
+      <app-icon name="plus" tone="blue" size="40" />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="page-header">
+      <view class="page-title small-title">New Record</view>
+      <view wx:if="{{mode !== 'quick'}}" class="text-link" bindtap="onBackOverview">Done</view>
+    </view>
+    <view class="card form-card">
+      <view wx:if="{{mode !== 'quick'}}" class="form-item">
+        <view class="form-label">Student</view>
+        <picker range="{{studentOptions}}" value="{{selectedStudentIndex}}" bindchange="onStudentChange">
+          <view class="picker-value">
+            <text>{{studentOptions[selectedStudentIndex] || 'Select'}}</text>
+            <app-icon name="chevron" tone="gray" size="28" />
+          </view>
+        </picker>
+      </view>
+
+      <view wx:else class="form-item">
+        <view class="form-label">Student</view>
+        <view class="student-display">
+          <view class="student-dot" style="background: {{ct.color}};"></view>
+          <text class="student-display-name">{{targetStudent.name}}</text>
         </view>
-      </picker>
-    </view>
+      </view>
 
-    <!-- 时长 -->
-    <view class="form-item">
-      <view class="form-label">时长 (分钟)</view>
-      <input class="form-input" type="number" value="{{duration}}" bindinput="onDurationChange" />
-    </view>
+      <view class="form-item">
+        <view class="form-label">Lesson Date</view>
+        <picker mode="date" value="{{date}}" bindchange="onDateChange">
+          <view class="picker-value">
+            <text>{{date}}</text>
+            <app-icon name="calendar" tone="gray" size="30" />
+          </view>
+        </picker>
+      </view>
 
-    <!-- 课次 -->
-    <view class="form-item">
-      <view class="form-label">课次</view>
-      <view class="lesson-input">
-        <text>第</text>
-        <input class="lesson-number" type="number" value="{{lessonNumber}}" bindinput="onLessonChange" />
-        <text>课</text>
+      <view class="form-item">
+        <view class="form-label">Duration (minutes)</view>
+        <input class="form-input" type="number" value="{{duration}}" bindinput="onDurationChange" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">Lesson Number</view>
+        <view class="lesson-input">
+          <text>No.</text>
+          <input class="lesson-number" type="number" value="{{lessonNumber}}" bindinput="onLessonChange" />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">Lesson Notes</view>
+        <textarea class="form-textarea" placeholder="What did you teach today?" value="{{content}}" bindinput="onContentInput"
+                  maxlength="500" auto-height />
       </view>
     </view>
 
-    <!-- 学习内容 -->
-    <view class="form-item">
-      <view class="form-label">学习内容 (选填)</view>
-      <textarea class="form-textarea" placeholder="记录今天的学习内容" value="{{content}}" bindinput="onContentInput"
-                maxlength="500" auto-height />
-    </view>
-  </view>
-
-  <!-- 保存按钮 -->
-  <button class="save-btn" style="background: {{ct.color}};" bindtap="onSave">保存记录</button>
+    <button class="save-btn" style="background: {{ct.color}};" bindtap="onSave">Save Record</button>
+  </block>
 </view>

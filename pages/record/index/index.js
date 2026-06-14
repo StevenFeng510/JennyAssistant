@@ -9,8 +9,9 @@ function formatDate(date) {
 
 Page({
   data: {
-    mode: 'normal',
+    mode: 'overview',
     students: [],
+    recordCards: [],
     studentOptions: [],
     selectedStudentIndex: 0,
     targetStudent: null,
@@ -27,7 +28,7 @@ Page({
     const quickRecord = app.globalData.quickRecord
 
     if (quickRecord && quickRecord.studentId) {
-      // 从详情页快捷跳转
+      // Quick entry from student detail.
       const student = storage.getStudent(quickRecord.studentId)
       if (student) {
         const ct = storage.getCourseType(student.courseType)
@@ -43,9 +44,20 @@ Page({
       }
       app.globalData.quickRecord = null
     } else {
-      // 正常模式
+      // Overview mode
       const students = storage.getStudents()
       const studentOptions = students.map(s => s.name)
+      const recordCards = students.map(student => {
+        const records = storage.getStudentRecords(student.id)
+        const totalHours = (student.totalLessons * (student.lessonDuration || 60) / 60).toFixed(1)
+        const consumedHours = (records.reduce((sum, item) => sum + Number(item.duration || 0), 0) / 60).toFixed(1)
+        return {
+          ...student,
+          totalHours,
+          consumedLessons: records.length,
+          consumedHours
+        }
+      })
       let ct = storage.getCourseType(students.length > 0 ? students[0].courseType : 'raz')
       let lessonNumber = 1
       if (students.length > 0) {
@@ -53,8 +65,8 @@ Page({
         lessonNumber = records.length + 1
       }
       this.setData({
-        mode: 'normal',
-        students, studentOptions,
+        mode: 'overview',
+        students, studentOptions, recordCards,
         selectedStudentIndex: 0,
         ct, date, lessonNumber,
         content: ''
@@ -96,12 +108,12 @@ Page({
 
     const student = mode === 'quick' ? targetStudent : students[selectedStudentIndex]
     if (!student) {
-      wx.showToast({ title: '请选择学生', icon: 'none' })
+      wx.showToast({ title: 'Select a student', icon: 'none' })
       return
     }
 
     storage.addRecord(student.id, date, duration, lessonNumber, content)
-    wx.showToast({ title: '记录成功', icon: 'success' })
+    wx.showToast({ title: 'Record saved', icon: 'success' })
     setTimeout(() => {
       if (mode === 'quick') {
         wx.switchTab({ url: '/pages/student/list/list' })
@@ -109,5 +121,23 @@ Page({
         this.setData({ content: '', lessonNumber: lessonNumber + 1 })
       }
     }, 800)
+  },
+
+  onTapCard(e) {
+    const { id } = e.currentTarget.dataset
+    wx.navigateTo({ url: `/pages/student/detail/detail?id=${id}` })
+  },
+
+  onCreateRecord() {
+    if (this.data.students.length === 0) {
+      wx.showToast({ title: 'Add a student first', icon: 'none' })
+      return
+    }
+    this.setData({ mode: 'normal' })
+  },
+
+  onBackOverview() {
+    this.setData({ mode: 'overview' })
+    this.onShow()
   }
 })

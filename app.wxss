@@ -1,4 +1,4 @@
-/* 全局样式 */
+/* Global styles */
 page, view, text, input, textarea, button, image {
   box-sizing: border-box;
 }
@@ -10,7 +10,7 @@ page {
   font-size: 28rpx;
 }
 
-/* 通用卡片样式 */
+/* Shared card */
 .card {
   background: #fff;
   border-radius: 20rpx;
@@ -19,7 +19,7 @@ page {
   box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
 }
 
-/* 课程色标签 */
+/* Course tag */
 .course-tag {
   display: inline-block;
   font-size: 22rpx;
@@ -28,7 +28,7 @@ page {
   border-radius: 20rpx;
 }
 
-/* 进度条 */
+/* Progress bar */
 .progress-bar {
   width: 100%;
   height: 12rpx;
@@ -44,7 +44,7 @@ page {
   transition: width 0.3s ease;
 }
 
-/* 统计卡片 */
+/* Stat card */
 .stat-card {
   flex: 1;
   text-align: center;
@@ -65,7 +65,7 @@ page {
   margin-top: 6rpx;
 }
 
-/* 空状态 */
+/* Empty state */
 .empty-state {
   text-align: center;
   padding: 100rpx 60rpx;
@@ -81,7 +81,7 @@ page {
   font-size: 28rpx;
 }
 
-/* 安全区域底部间距 */
+/* Safe-area bottom spacing */
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
 }

@@ -4,37 +4,54 @@
     "pages/student/list/list",
     "pages/student/add/add",
     "pages/student/detail/detail",
-    "pages/record/index/index"
+    "pages/record/index/index",
+    "pages/schedule/index/index",
+    "pages/finance/index/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTitleText": "课时记录",
+    "navigationBarTitleText": "EduManage",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f5f5"
+    "backgroundColor": "#f2f2f7"
+  },
+  "usingComponents": {
+    "app-icon": "/components/app-icon/app-icon"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#4A90D9",
+    "color": "#4c5260",
+    "selectedColor": "#085eca",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页",
+        "text": "Dashboard",
         "iconPath": "images/tab-home.png",
         "selectedIconPath": "images/tab-home-active.png"
       },
       {
         "pagePath": "pages/student/list/list",
-        "text": "学生",
+        "text": "Students",
         "iconPath": "images/tab-student.png",
         "selectedIconPath": "images/tab-student-active.png"
       },
       {
         "pagePath": "pages/record/index/index",
-        "text": "记录",
+        "text": "Records",
         "iconPath": "images/tab-record.png",
         "selectedIconPath": "images/tab-record-active.png"
+      },
+      {
+        "pagePath": "pages/schedule/index/index",
+        "text": "Schedule",
+        "iconPath": "images/tab-schedule.png",
+        "selectedIconPath": "images/tab-schedule-active.png"
+      },
+      {
+        "pagePath": "pages/finance/index/index",
+        "text": "Finance",
+        "iconPath": "images/tab-finance.png",
+        "selectedIconPath": "images/tab-finance-active.png"
       }
     ]
   },
